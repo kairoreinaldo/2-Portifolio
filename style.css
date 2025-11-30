@@ -1,0 +1,274 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: black;
+
+    /* FUNDO ANIMADO */
+    background: url('https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZTgxNDU1MTQ3enhwcXIycmwzdHBwMHF3dWxuNXM4enA1eWN5aGtwZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/sk6yL9EGVeAcE/giphy.gif') no-repeat center center fixed;
+
+    background-size: cover;
+
+    /* DEIXA TUDO MAIS LEGÍVEL COM UM OVERLAY ESCURO */
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* camada escura com transparência, estilo futurista */
+    background: rgba(0, 0, 0, 0.35);
+
+    backdrop-filter: blur(3px);
+    /* efeito moderno! */
+    z-index: -1;
+    /* fica atrás de tudo */
+}
+
+header {
+    background: rgba(0, 0, 255, 0.18);
+    /* azul transparente */
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    /* efeito vidro */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+header h1 {
+    font-size: 2.5rem;
+
+    margin-bottom: 0.5rem;
+
+    font-weight: 900;
+}
+
+header p {
+    font-size: 1.2rem;
+
+    opacity: 0.9;
+}
+
+
+/* main (conteúdo principal) */
+
+main {
+    padding: 2rem;
+
+    margin: 0 auto;
+
+    max-width: 1200px;
+}
+
+section {
+    background: rgba(255, 255, 255, 0.2);
+    /* quase transparente */
+    backdrop-filter: blur(8px);
+    margin-bottom: 2rem;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+}
+
+section h2 {
+    color: blue;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    border-bottom: 3px solid blue;
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+section p {
+   color: #f5f5f5;     /* branco suave */
+    font-weight: 600;   /* negrito leve */
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8); /* deixa legível mesmo com fundo animado */
+    margin-bottom: 1rem;
+}
+
+.sobre {
+    text-align: center;
+}
+
+.foto-perfil {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 4px solid rgba(0, 0, 255, 0.4);
+    box-shadow: 0 10px 25px rgba(0, 0, 255, 0.4);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.foto-perfil:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 255, 0.6);
+}
+
+/* SEÇÃO HABILIDADES */
+
+.habilidade-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.habilidade-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.habilidade-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.habilidade-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.habilidade-card p {
+    color: white;
+}
+
+
+/* SEÇÃO PROJETOS */
+
+.projetos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.projetos-card {
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: trasform 0.3s ease, border-color 0.3s ease;
+}
+
+.projetos-card:hover {
+    transform: translateY(-5px);
+    border-color: blue;
+}
+
+.projetos-card h3 {
+    color: #2563eb;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.projetos-card a {
+    display: inline-block;
+    margin-top: 1rem;
+    color: blue;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3 ease;
+}
+
+.projetos-card a:hover {
+    color: red;
+    text-decoration: underline;
+}
+
+/* SEÇÃO CONTATO */
+
+.contato-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.social-btn:hover {
+    background-color: red;
+    transform: scale(1.05);
+}
+
+footer {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(6px);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* REPONSIVIDADE */
+@media (max-width: 768px) {
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    section {
+        padding: 1.5rem;
+    }
+
+    .habilidade-grid,
+    .projetos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .social-links {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 2rem 1rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    /* imagem sempre é (px) */
+    .foto-perfil {
+        width: 150px;
+        height: 150px;
+    }
+}
